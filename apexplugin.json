@@ -1,0 +1,34 @@
+{
+  "name": "Smart Date",
+  "version": "1.0",
+  "description": "Type a date in plain language in an Oracle APEX date item, in English or French: tomorrow, +3d, next friday, end of month, 15 march, vendredi prochain. The text becomes a date in the item's format mask. Everything runs in the browser: no AI, no server call.",
+  "keywords": ["apex", "date picker", "date", "natural language", "dynamic action", "english", "french"],
+  "homepage": "https://github.com/medezzinmh/smart-date",
+  "bugs": {
+    "url" : "https://github.com/medezzinmh/smart-date/issues",
+    "email" : "mohamedezzinmahmoudi@gmail.com"
+  },
+  "license": "MIT",
+  "commercial": "No",
+  "author": {
+    "name": "Mahmoudi Mohamed Ezzin",
+    "email" : "mohamedezzinmahmoudi@gmail.com",
+    "url": "https://www.medezzinmh.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/medezzinmh/smart-date.git"
+  },
+  "oracle": {
+    "versions" : ["19.0.0.0", "23.0.0.0"],
+    "apex": {
+      "versions": ["26.2"],
+      "plugin": {
+        "internalName": "MEM.SMARTDATE",
+        "type": "dynamic action",
+        "demo": "https://medezzinmh.com/sites/r/byteapex/apex-dev-hub/smart-date",
+        "previewImage": "https://raw.githubusercontent.com/medezzinmh/smart-date/main/smartdate.png"
+      }
+    }
+  }
+}
