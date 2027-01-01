@@ -1,0 +1,11 @@
+/* MEM Smart Date */
+.mem-smart-date__preview {
+  min-height: 1.25rem;
+  margin-top: .25rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--ut-component-text-muted-color, #5f6b7a);
+}
+.mem-smart-date__preview:empty { min-height: 0; margin: 0; }
+.mem-smart-date__preview.is-ok { color: var(--ut-palette-success, #15803d); font-weight: 600; }
+.mem-smart-date__preview.is-hint { color: #b45309; }
