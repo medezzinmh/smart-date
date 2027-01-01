@@ -1,0 +1,87 @@
+// Unit tests for the Smart Date parser. Run with: node --test
+// Reference day: Thursday 31 December 2026.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const { parse } = require("../src/mem-smart-date.js");
+
+const now = new Date(2026, 11, 31);
+const iso = (d) => d === null ? null :
+  d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const check = (text, expected, options) =>
+  assert.strictEqual(iso(parse(text, Object.assign({ now }, options))), expected, text);
+
+test("keywords", () => {
+  check("today", "2026-12-31");
+  check("aujourd'hui", "2026-12-31");
+  check("tomorrow", "2027-01-01");
+  check("demain", "2027-01-01");
+  check("après-demain", "2027-01-02");
+  check("yesterday", "2026-12-30");
+  check("hier", "2026-12-30");
+});
+
+test("offsets", () => {
+  check("+3d", "2027-01-03");
+  check("3j", "2027-01-03");
+  check("-2w", "2026-12-17");
+  check("+2s", "2027-01-14");
+  check("+1m", "2027-01-31");
+  check("+1y", "2027-12-31");
+  check("in 2 weeks", "2027-01-14");
+  check("in two weeks", "2027-01-14");
+  check("dans 3 jours", "2027-01-03");
+  check("3 days ago", "2026-12-28");
+  check("il y a 2 mois", "2026-10-31");
+});
+
+test("month arithmetic keeps the last day of short months", () => {
+  check("+1m", "2027-02-28", { now: new Date(2027, 0, 31) });
+});
+
+test("next / last period", () => {
+  check("next week", "2027-01-07");
+  check("la semaine prochaine", "2027-01-07");
+  check("next month", "2027-01-31");
+  check("l’année prochaine", "2027-12-31");
+});
+
+test("weekdays", () => {
+  check("friday", "2027-01-01");
+  check("thursday", "2026-12-31");
+  check("next thursday", "2027-01-07");
+  check("vendredi prochain", "2027-01-01");
+  check("last monday", "2026-12-28");
+  check("lundi dernier", "2026-12-28");
+});
+
+test("start / end of period", () => {
+  check("end of month", "2026-12-31");
+  check("fin du mois", "2026-12-31");
+  check("fin du mois prochain", "2027-01-31");
+  check("start of next month", "2027-01-01");
+  check("début du mois prochain", "2027-01-01");
+  check("end of year", "2026-12-31");
+  check("end of week", "2027-01-01");
+});
+
+test("day and month names", () => {
+  check("15 march", "2026-03-15");
+  check("march 15", "2026-03-15");
+  check("march 15th 2027", "2027-03-15");
+  check("15 mars 2027", "2027-03-15");
+  check("1er mai", "2026-05-01");
+  check("le 3 juin", "2026-06-03");
+});
+
+test("numeric day/month follows the format mask order", () => {
+  check("15/03", "2026-03-15");
+  check("03/15", "2026-03-15", { dayFirst: false });
+  check("31/02", null);
+});
+
+test("not understood", () => {
+  check("", null);
+  check("hello", null);
+  check("12", null);
+});
